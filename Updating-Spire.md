@@ -26,8 +26,18 @@ In order for us to obtain the git-tag _and_ the associated hash, we need to:
     git checkout release/v1.7.0
     git push --set-upstream origin release/v1.7.0
     git fetch upstream --tags
+    ``` 
+1. To trigger a build, we have to create and push the latest tag by itself.
+
+    ```bash
+    tag="$(git describe --tags)"
+    git tag -d ${tag}
+    git push origin --tags
+    git tag ${tag}
     git push origin --tags
     ```
+
+1. Verify that the build has started: https://github.com/Cray-HPE/spire/actions/workflows/release_build.yaml
 
 1. Update the main branch using the sync button on the GitHub page.
 
