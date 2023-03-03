@@ -1,0 +1,34 @@
+Each Spire release is a git-tag taken on the HEAD of a release branch. Our `spire-agent` build downloads assets for a given tag, in order to get the tag and the hash we have to push the new release branch to our fork.
+
+In order for us to obtain the git-tag _and_ the associated hash, we need to:
+
+- Checkout the branch that owns the hash the git-tag belongs to
+- Fetch and update tags
+- Use the sync button to update the main branch on the GitHub GUI (for posterity)
+
+1. Clone the fork.
+
+    ```bash
+    git clone git@github.com:Cray-HPE/spire.git
+    cd spire
+    ```
+
+1. Add the upstream repository.
+
+    ```bash
+    git remote add upstream git@github.com:spiffe/spire.git
+    git fetch upstream
+    ```
+
+1. Checkout the release branch from upstream and push it to our fork along with any tags.
+
+    ```bash
+    git checkout release/v1.7.0
+    git push --set-upstream origin release/v1.7.0
+    git fetch upstream --tags
+    git push origin --tags
+    ```
+
+1. Update the main branch using the sync button on the GitHub page.
+
+    > NOTE: This is for posterity, the git-tags never match any hashes on the main branch for Spire. Updating this simply updates the landing page to show the current codebase.
