@@ -33,9 +33,25 @@ In order for us to obtain the git-tag _and_ the associated hash, we need to:
     tag="$(git describe --tags)"
     git tag -d ${tag}
     git push origin --tags
-    git tag ${tag}
-    git push origin --tags
     ```
+
+1. Update the workflows to build only what we care about.
+
+    - Cherry-pick this commit:
+
+        ```bash
+        git cherry-pick 578bb2c1819be3685e0e5664bfc73f58f43b14bf
+        ```
+
+    - Fix the conflicts; accept all of our changes but align the `GO_VERSION` to what's in the upstream workflow
+
+    - Once the cherry-pick is done, take the tag from earlier and push it
+
+        ```bash
+        git tag ${tag}
+        git push
+        git push origin --tags
+        ```
 
 1. Verify that the build has started: https://github.com/Cray-HPE/spire/actions/workflows/release_build.yaml
 
